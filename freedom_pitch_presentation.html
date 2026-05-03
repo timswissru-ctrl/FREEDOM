@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FREEDOM — Pitch Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #0F0D08;
+  --dark2: #1A1510;
+  --brown: #3D2E20;
+  --gold: #C9A96E;
+  --gold-light: #E8D5A8;
+  --cream: #FAF7F2;
+  --muted: rgba(250,247,242,0.45);
+  --border: rgba(201,169,110,0.15);
+  --sage: #A8B8A0;
+  --rose: #D4A8A0;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--dark);
+  font-family: 'Jost', sans-serif;
+  overflow: hidden;
+  width: 100vw; height: 100vh;
+  cursor: default;
+}
+
+/* ── SLIDES ── */
+.slide {
+  position: absolute; inset: 0;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.slide.active {
+  display: flex;
+  opacity: 1;
+}
+
+/* ── COMMON BG ── */
+.slide-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 120% 120% at 50% 50%, #1A1510 0%, #0F0D08 100%);
+  overflow: hidden;
+}
+.slide-bg::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(201,169,110,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,169,110,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.glow {
+  position:absolute; border-radius:50%;
+  background: radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+/* ── NAV ── */
+.nav-bar {
+  position: fixed; bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(15,13,8,0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 10px 20px;
+}
+.nav-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(201,169,110,0.25);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.nav-dot.active {
+  width: 24px; border-radius: 4px;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(201,169,110,0.5);
+}
+.nav-arrow {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(201,169,110,0.1);
+  border: 1px solid var(--border);
+  display: flex; align-items:center; justify-content:center;
+  color: var(--gold); font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.nav-arrow:hover {
+  background: rgba(201,169,110,0.2);
+}
+.nav-counter {
+  font-size: 11px; font-weight: 300;
+  letter-spacing: 2px; color: var(--muted);
+  min-width: 36px; text-align: center;
+}
+
+/* ── iPHONE COMPONENT ── */
+.iphone {
+  position: relative;
+  flex-shrink: 0;
+}
+.iphone-body {
+  border-radius: 48px;
+  background: linear-gradient(145deg, #2A2520, #1A1510, #0D0B08);
+  box-shadow:
+    0 60px 120px rgba(0,0,0,0.8),
+    0 0 0 1px rgba(255,255,255,0.07),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  overflow: hidden;
+  position: relative;
+}
+.iphone-screen {
+  position: absolute;
+  border-radius: 38px;
+  overflow: hidden;
+}
+.iphone-di {
+  position: absolute;
+  top: 14px; left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  border-radius: 18px;
+  z-index: 5;
+}
+.iphone-reflect {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.06), transparent);
+  border-radius: 38px 38px 0 0;
+  pointer-events:none;
+  z-index: 4;
+}
+.iphone-btn {
+  position: absolute;
+  background: linear-gradient(135deg, #2A2520, #1A1510);
+  border-radius: 2px;
+}
+
+/* ── SLIDE 1: ENTRANCE ── */
+#slide1 {
+  align-items: center;
+  justify-content: center;
+}
+.s1-layout {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 80px;
+  align-items: center;
+  width: 100%; max-width: 1400px;
+  padding: 0 80px;
+}
+.s1-left { }
+.s1-tag {
+  display: inline-flex; align-items:center; gap:10px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+.s1-tag-line { width:36px; height:1px; background: rgba(201,169,110,0.5); }
+.s1-tag-text { font-size:10px; font-weight:300; letter-spacing:6px; text-transform:uppercase; color:rgba(201,169,110,0.65); }
+.s1-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size: clamp(72px, 8vw, 108px);
+  font-weight:300; line-height:0.9;
+  color: var(--cream); letter-spacing:4px;
+  margin-bottom: 12px;
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+.s1-logo em { color: var(--gold); font-style:italic; }
+.s1-sub {
+  font-size:13px; font-weight:200;
+  letter-spacing:6px; text-transform:uppercase;
+  color: var(--muted); margin-bottom:44px;
+  animation: fadeUp 0.8s ease 0.5s both;
+}
+.s1-divider { width:50px; height:1px; background:linear-gradient(to right, var(--gold), transparent); margin-bottom:36px; animation: fadeUp 0.8s ease 0.6s both; }
+.s1-features { display:flex; flex-direction:column; gap:16px; animation: fadeUp 0.8s ease 0.7s both; }
+.s1-feat { display:flex; align-items:center; gap:14px; }
+.s1-feat-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px rgba(201,169,110,0.4); flex-shrink:0; }
+.s1-feat-text { font-size:14px; font-weight:300; color:rgba(250,247,242,0.7); }
+.s1-feat-text strong { font-weight:500; color:rgba(250,247,242,0.95); }
+
+.s1-right { display:flex; flex-direction:column; gap:14px; align-items:flex-end; animation: fadeLeft 0.8s ease 0.6s both; }
+.s1-badge {
+  display:flex; align-items:center; gap:12px;
+  padding:14px 20px;
+  background:rgba(250,247,242,0.04);
+  border:1px solid var(--border);
+  border-radius:16px; width:260px;
+  transition: all 0.3s;
+}
+.s1-badge:hover { background:rgba(201,169,110,0.08); transform:translateX(-4px); }
+.s1-badge-icon { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+.ic1 { background:linear-gradient(135deg,rgba(201,169,110,0.3),rgba(201,169,110,0.08)); }
+.ic2 { background:linear-gradient(135deg,rgba(168,184,160,0.3),rgba(168,184,160,0.08)); }
+.ic3 { background:linear-gradient(135deg,rgba(212,168,160,0.3),rgba(212,168,160,0.08)); }
+.ic4 { background:linear-gradient(135deg,rgba(232,221,208,0.2),rgba(232,221,208,0.05)); }
+.s1-badge-title { font-size:13px; font-weight:500; color:rgba(250,247,242,0.85); margin-bottom:2px; }
+.s1-badge-desc { font-size:10px; font-weight:300; color:var(--muted); letter-spacing:0.5px; }
+
+/* ── SLIDE 2: INTRODUCTION ── */
+#slide2 { flex-direction: column; align-items:center; justify-content:center; }
+.s2-header { text-align:center; margin-bottom:56px; animation: fadeUp 0.8s ease 0.2s both; }
+.s2-page-tag { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:12px; }
+.s2-title { font-family:'Cormorant Garamond',serif; font-size:clamp(44px,5vw,68px); font-weight:300; color:var(--cream); }
+.s2-title em { font-style:italic; color:var(--gold); }
+.s2-grid {
+  display:grid;
+  grid-template-columns: repeat(4,1fr);
+  gap:20px;
+  width:100%; max-width:1200px;
+  padding:0 60px;
+}
+.s2-card {
+  background:rgba(250,247,242,0.03);
+  border:1px solid rgba(201,169,110,0.12);
+  border-radius:24px; padding:28px 24px;
+  transition:all 0.35s;
+  animation: fadeUp 0.8s ease both;
+}
+.s2-card:hover { background:rgba(201,169,110,0.07); border-color:rgba(201,169,110,0.3); transform:translateY(-6px); }
+.s2-card:nth-child(1) { animation-delay:0.3s; }
+.s2-card:nth-child(2) { animation-delay:0.45s; }
+.s2-card:nth-child(3) { animation-delay:0.6s; }
+.s2-card:nth-child(4) { animation-delay:0.75s; }
+.s2-card-num { font-family:'Cormorant Garamond',serif; font-size:64px; font-weight:300; color:rgba(201,169,110,0.08); line-height:1; margin-bottom:12px; }
+.s2-card-icon { font-size:32px; margin-bottom:16px; display:block; }
+.s2-card-title { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:400; color:rgba(250,247,242,0.9); margin-bottom:10px; }
+.s2-card-desc { font-size:12px; font-weight:300; line-height:1.75; color:var(--muted); }
+.s2-card-tag {
+  display:inline-block; margin-top:16px;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  padding:5px 12px; border-radius:20px;
+  border:1px solid rgba(201,169,110,0.2);
+  color:rgba(201,169,110,0.6);
+}
+
+/* ── SLIDE 3: FEATURES 1-2-3 ── */
+#slide3 { flex-direction:column; align-items:center; justify-content:center; }
+.s3-header { text-align:center; margin-bottom:40px; animation: fadeUp 0.6s ease 0.1s both; }
+.s3-phones {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:32px; width:100%; max-width:1100px;
+  padding:0 40px;
+}
+.s3-phone-wrap {
+  display:flex; flex-direction:column; align-items:center; gap:20px;
+  animation: fadeUp 0.7s ease both;
+}
+.s3-phone-wrap:nth-child(1){animation-delay:0.2s;}
+.s3-phone-wrap:nth-child(2){animation-delay:0.35s;}
+.s3-phone-wrap:nth-child(3){animation-delay:0.5s;}
+.s3-phone-label { text-align:center; }
+.s3-phone-name { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:400; color:rgba(250,247,242,0.9); margin-bottom:4px; }
+.s3-phone-sub { font-size:11px; font-weight:300; color:var(--muted); letter-spacing:1px; }
+
+/* ── SLIDE 4: FEATURES 4+ ── */
+#slide4 { flex-direction:column; align-items:center; justify-content:center; }
+
+/* ── SLIDE 5: VISION ── */
+#slide5 { flex-direction:column; align-items:center; justify-content:center; }
+.s5-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; width:100%; max-width:1300px; padding:0 80px; }
+.s5-left { }
+.s5-tag { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:16px; animation: fadeUp 0.8s ease 0.2s both; }
+.s5-title { font-family:'Cormorant Garamond',serif; font-size:clamp(48px,5vw,72px); font-weight:300; color:var(--cream); line-height:1.05; margin-bottom:24px; animation: fadeUp 0.8s ease 0.4s both; }
+.s5-title em { font-style:italic; color:var(--gold); }
+.s5-desc { font-size:14px; font-weight:300; line-height:1.9; color:var(--muted); margin-bottom:40px; animation: fadeUp 0.8s ease 0.5s both; }
+.s5-stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; animation: fadeUp 0.8s ease 0.6s both; }
+.s5-stat { padding:20px; background:rgba(250,247,242,0.03); border:1px solid var(--border); border-radius:16px; }
+.s5-stat-num { font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:300; color:var(--gold); line-height:1; margin-bottom:4px; }
+.s5-stat-label { font-size:10px; font-weight:300; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+
+.s5-right { animation: fadeLeft 0.8s ease 0.5s both; }
+.s5-vision-cards { display:flex; flex-direction:column; gap:14px; }
+.s5-vc {
+  display:flex; align-items:flex-start; gap:16px;
+  padding:20px; background:rgba(250,247,242,0.03);
+  border:1px solid var(--border); border-radius:18px;
+  transition:all 0.3s;
+}
+.s5-vc:hover { background:rgba(201,169,110,0.06); border-color:rgba(201,169,110,0.25); }
+.s5-vc-icon { font-size:24px; flex-shrink:0; margin-top:2px; }
+.s5-vc-title { font-size:15px; font-weight:500; color:rgba(250,247,242,0.9); margin-bottom:4px; }
+.s5-vc-desc { font-size:12px; font-weight:300; line-height:1.65; color:var(--muted); }
+
+/* ── APP SCREENS ── */
+.app-splash {
+  position:absolute; inset:0;
+  background:linear-gradient(160deg, #3D2E20 0%, #5A4030 40%, #8B7355 80%, #C9A96E 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+.app-splash-ring { position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,0.06); }
+.app-splash-logo { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:300; color:rgba(250,247,242,0.95); letter-spacing:6px; z-index:2; }
+.app-splash-logo em { color:#E8D5A8; }
+.app-splash-tag { font-size:8px; font-weight:300; letter-spacing:4px; text-transform:uppercase; color:rgba(250,247,242,0.4); margin-top:6px; z-index:2; }
+.app-splash-btn { margin-top:40px; padding:10px 28px; border:1px solid rgba(250,247,242,0.25); border-radius:30px; font-size:8px; letter-spacing:3px; text-transform:uppercase; color:rgba(250,247,242,0.7); z-index:2; background:rgba(250,247,242,0.08); }
+
+.app-selfbank {
+  position:absolute; inset:0;
+  background:#FAF7F2;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+}
+.app-sb-header { background:linear-gradient(145deg,#C9A96E,#8B6A30); padding:48px 20px 24px; }
+.app-sb-label { font-size:8px; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-bottom:4px; font-family:'Jost',sans-serif; }
+.app-sb-amount { font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:300; color:white; }
+.app-sb-rate { display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,0.18); border-radius:12px; padding:4px 10px; margin-top:8px; }
+.app-sb-rate span { font-size:8px; font-weight:500; color:white; font-family:'Jost',sans-serif; }
+.app-sb-body { padding:16px; flex:1; }
+.app-sb-card { background:white; border-radius:14px; padding:14px; margin-bottom:10px; border:1px solid #F0EAE0; }
+.app-sb-card-label { font-size:7px; letter-spacing:2px; text-transform:uppercase; color:#9A8878; margin-bottom:8px; font-family:'Jost',sans-serif; }
+.slider-mini { width:100%; height:4px; background:#F0EAE0; border-radius:2px; position:relative; margin-bottom:6px; }
+.slider-mini-fill { height:100%; border-radius:2px; background:linear-gradient(to right,#C9A96E,#8B6A30); }
+.slider-mini-thumb { width:14px; height:14px; border-radius:50%; background:white; border:2px solid #C9A96E; position:absolute; top:50%; transform:translateY(-50%); box-shadow:0 2px 6px rgba(201,169,110,0.4); }
+.app-periods { display:flex; gap:4px; }
+.app-period { flex:1; padding:5px; border-radius:6px; border:1px solid #F0EAE0; background:transparent; font-size:7px; color:#9A8878; font-family:'Jost',sans-serif; text-align:center; }
+.app-period.on { background:#3D2E20; border-color:#3D2E20; color:white; }
+
+.app-budget {
+  position:absolute; inset:0;
+  background:#FAF7F2;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+}
+.app-db-header { padding:48px 20px 20px; }
+.app-db-title { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400; color:#3D2E20; margin-bottom:2px; }
+.app-db-sub { font-size:8px; letter-spacing:2px; text-transform:uppercase; color:#9A8878; font-family:'Jost',sans-serif; }
+.app-db-card { margin:0 16px 12px; background:white; border-radius:16px; padding:16px; border:1px solid #F0EAE0; }
+.app-db-day { font-size:7px; letter-spacing:2px; text-transform:uppercase; color:#9A8878; font-family:'Jost',sans-serif; margin-bottom:4px; }
+.app-db-amount { font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:300; color:#3D2E20; line-height:1; }
+.app-db-of { font-size:8px; color:#9A8878; font-family:'Jost',sans-serif; margin-bottom:12px; }
+.progress-mini { width:100%; height:5px; background:#F0EAE0; border-radius:3px; overflow:hidden; }
+.progress-mini-fill { height:100%; border-radius:3px; background:linear-gradient(to right,#A8B8A0,#5A8050); }
+.app-db-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; padding:0 16px; }
+.cal-mini { aspect-ratio:1; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:7px; color:#9A8878; font-family:'Jost',sans-serif; background:#F0EAE0; }
+.cal-mini.t { background:#3D2E20; color:white; font-weight:500; }
+.cal-mini.s { background:#E8DDD0; }
+.cal-mini.o { background:rgba(212,168,160,0.3); color:#D4A8A0; }
+.cal-mini.f { opacity:0.3; }
+.cal-mini.h { background:#F0EAE0; color:#9A8878; font-size:6px; }
+
+.app-vault {
+  position:absolute; inset:0;
+  background:#FAF7F2;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+}
+.app-v-header { padding:48px 20px 16px; }
+.app-v-title { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400; color:#3D2E20; }
+.app-v-list { padding:0 16px; display:flex; flex-direction:column; gap:8px; }
+.app-v-item { background:white; border-radius:14px; padding:12px; border:1px solid #F0EAE0; }
+.app-v-top { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.app-v-emoji { width:32px; height:32px; border-radius:10px; background:#F0EAE0; display:flex; align-items:center; justify-content:center; font-size:14px; }
+.app-v-name { font-family:'Cormorant Garamond',serif; font-size:14px; font-weight:400; color:#3D2E20; }
+.app-v-date { font-size:7px; color:#9A8878; font-family:'Jost',sans-serif; margin-top:1px; }
+.app-v-bar { width:100%; height:4px; background:#F0EAE0; border-radius:2px; overflow:hidden; margin-bottom:4px; }
+.app-v-fill { height:100%; border-radius:2px; }
+.app-v-amounts { display:flex; justify-content:space-between; font-size:8px; font-family:'Jost',sans-serif; }
+.app-v-cur { font-weight:500; color:#3D2E20; }
+.app-v-tar { font-weight:300; color:#9A8878; }
+
+.app-family {
+  position:absolute; inset:0;
+  background:#FAF7F2;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+}
+.app-f-header { padding:48px 20px 16px; }
+.app-f-title { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400; color:#3D2E20; }
+.app-f-members { display:flex; gap:8px; padding:0 16px 12px; }
+.app-f-member { background:white; border-radius:14px; padding:12px 10px; text-align:center; border:1px solid #F0EAE0; flex:1; }
+.app-f-member.sel { border-color:#C9A96E; background:rgba(201,169,110,0.05); }
+.app-f-avatar { width:36px; height:36px; border-radius:10px; margin:0 auto 6px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; color:white; }
+.app-f-name { font-size:9px; font-weight:400; color:#3D2E20; font-family:'Jost',sans-serif; }
+.app-f-role { font-size:7px; color:#9A8878; font-family:'Jost',sans-serif; margin-top:1px; }
+.app-f-card { margin:0 16px 10px; background:white; border-radius:14px; padding:14px; border:1px solid #F0EAE0; }
+.app-f-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid #F0EAE0; }
+.app-f-row:last-child { border:none; }
+.app-f-rl { font-size:9px; font-weight:300; color:#9A8878; font-family:'Jost',sans-serif; }
+.app-f-rv { font-family:'Cormorant Garamond',serif; font-size:14px; font-weight:400; color:#3D2E20; }
+.app-f-today { margin:0 16px; background:linear-gradient(135deg,#A8B8A0,#5A8050); border-radius:14px; padding:14px 16px; display:flex; align-items:center; gap:12px; }
+.app-f-today-icon { font-size:22px; }
+.app-f-today-label { font-size:7px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.65); font-family:'Jost',sans-serif; margin-bottom:2px; }
+.app-f-today-amount { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300; color:white; }
+
+/* SIZE HELPERS */
+.iphone-sm { width:220px; height:450px; }
+.iphone-sm .iphone-body { border-radius:40px; width:220px; height:450px; }
+.iphone-sm .iphone-screen { inset:8px; border-radius:32px; }
+.iphone-sm .iphone-di { width:80px; height:24px; top:10px; }
+.iphone-sm .iphone-reflect { height:120px; }
+.iphone-sm .iphone-btn { width:3px; }
+.iphone-sm .iphone-btn-l1 { left:-2px; top:90px; height:28px; }
+.iphone-sm .iphone-btn-l2 { left:-2px; top:132px; height:44px; }
+.iphone-sm .iphone-btn-l3 { left:-2px; top:188px; height:44px; }
+.iphone-sm .iphone-btn-r { right:-2px; top:140px; height:64px; border-radius:0 2px 2px 0; }
+
+.iphone-md { width:280px; height:570px; }
+.iphone-md .iphone-body { border-radius:48px; width:280px; height:570px; }
+.iphone-md .iphone-screen { inset:9px; border-radius:40px; }
+.iphone-md .iphone-di { width:100px; height:28px; top:12px; }
+.iphone-md .iphone-reflect { height:150px; }
+.iphone-md .iphone-btn { width:3px; }
+.iphone-md .iphone-btn-l1 { left:-2px; top:110px; height:32px; }
+.iphone-md .iphone-btn-l2 { left:-2px; top:156px; height:52px; }
+.iphone-md .iphone-btn-l3 { left:-2px; top:222px; height:52px; }
+.iphone-md .iphone-btn-r { right:-2px; top:170px; height:72px; border-radius:0 2px 2px 0; }
+
+.iphone-lg { width:320px; height:650px; }
+.iphone-lg .iphone-body { border-radius:52px; width:320px; height:650px; }
+.iphone-lg .iphone-screen { inset:10px; border-radius:44px; }
+.iphone-lg .iphone-di { width:110px; height:32px; top:14px; }
+.iphone-lg .iphone-reflect { height:180px; }
+.iphone-lg .iphone-btn { width:4px; }
+.iphone-lg .iphone-btn-l1 { left:-3px; top:120px; height:36px; }
+.iphone-lg .iphone-btn-l2 { left:-3px; top:174px; height:58px; }
+.iphone-lg .iphone-btn-l3 { left:-3px; top:246px; height:58px; }
+.iphone-lg .iphone-btn-r { right:-3px; top:195px; height:82px; border-radius:0 2px 2px 0; }
+
+/* COMMON */
+.page-tag { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:rgba(201,169,110,0.45); margin-bottom:10px; text-align:center; }
+.page-title { font-family:'Cormorant Garamond',serif; font-size:clamp(40px,4.5vw,60px); font-weight:300; color:var(--cream); text-align:center; }
+.page-title em { font-style:italic; color:var(--gold); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)} }
+@keyframes fadeLeft { from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)} }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SLIDE 1 — ENTRANCE
+══════════════════════════════════════ -->
+<div class="slide active" id="slide1">
+  <div class="slide-bg">
+    <div class="glow" style="width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="glow" style="width:400px;height:400px;bottom:-100px;left:100px;background:radial-gradient(circle,rgba(201,169,110,0.06) 0%,transparent 70%);"></div>
+  </div>
+
+  <div class="s1-layout">
+    <!-- Left -->
+    <div class="s1-left">
+      <div class="s1-tag"><div class="s1-tag-line"></div><div class="s1-tag-text">Fintech · Personal Finance · 2026</div></div>
+      <div class="s1-logo">FREE<em>DOM</em></div>
+      <div class="s1-sub">Your Personal Bank</div>
+      <div class="s1-divider"></div>
+      <div class="s1-features">
+        <div class="s1-feat"><div class="s1-feat-dot"></div><div class="s1-feat-text"><strong>Self Bank</strong> — Earn interest for yourself</div></div>
+        <div class="s1-feat"><div class="s1-feat-dot"></div><div class="s1-feat-text"><strong>Smart Budget</strong> — Daily auto-transfer control</div></div>
+        <div class="s1-feat"><div class="s1-feat-dot"></div><div class="s1-feat-text"><strong>Dream Vault</strong> — Goal-locked savings</div></div>
+        <div class="s1-feat"><div class="s1-feat-dot"></div><div class="s1-feat-text"><strong>Family Wallet</strong> — Kids card with parental control</div></div>
+      </div>
+    </div>
+
+    <!-- Center iPhone -->
+    <div class="iphone iphone-lg" style="animation:floatPhone 5s ease-in-out infinite;">
+      <div class="iphone-body">
+        <div class="iphone-screen">
+          <div class="app-splash">
+            <div class="app-splash-ring" style="width:280px;height:280px;top:-80px;right:-60px;"></div>
+            <div class="app-splash-ring" style="width:180px;height:180px;bottom:-40px;left:-30px;"></div>
+            <div class="app-splash-ring" style="width:360px;height:360px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+            <div class="app-splash-logo">FREE<em>DOM</em></div>
+            <div class="app-splash-tag">Your Personal Bank</div>
+            <div style="width:1px;height:40px;background:linear-gradient(to bottom,transparent,rgba(250,247,242,0.25),transparent);margin:20px auto;"></div>
+            <div class="app-splash-btn">Get Started</div>
+          </div>
+        </div>
+        <div class="iphone-di"></div>
+        <div class="iphone-reflect"></div>
+        <div class="iphone-btn iphone-btn-l1" style="position:absolute;left:-3px;top:120px;width:4px;height:36px;border-radius:2px 0 0 2px;background:linear-gradient(to right,#1A1510,#2A2520);"></div>
+        <div class="iphone-btn iphone-btn-l2" style="position:absolute;left:-3px;top:174px;width:4px;height:58px;border-radius:2px 0 0 2px;background:linear-gradient(to right,#1A1510,#2A2520);"></div>
+        <div class="iphone-btn iphone-btn-l3" style="position:absolute;left:-3px;top:246px;width:4px;height:58px;border-radius:2px 0 0 2px;background:linear-gradient(to right,#1A1510,#2A2520);"></div>
+        <div class="iphone-btn iphone-btn-r" style="position:absolute;right:-3px;top:195px;width:4px;height:82px;border-radius:0 2px 2px 0;background:linear-gradient(to left,#1A1510,#2A2520);"></div>
+      </div>
+      <div style="position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);width:260px;height:50px;background:radial-gradient(ellipse,rgba(201,169,110,0.25) 0%,transparent 70%);filter:blur(15px);"></div>
+    </div>
+
+    <!-- Right badges -->
+    <div class="s1-right">
+      <div class="s1-badge"><div class="s1-badge-icon ic1">🏦</div><div><div class="s1-badge-title">Self Bank</div><div class="s1-badge-desc">Set your own interest & period</div></div></div>
+      <div class="s1-badge"><div class="s1-badge-icon ic2">📅</div><div><div class="s1-badge-title">Smart Budget</div><div class="s1-badge-desc">Daily limit auto-transferred</div></div></div>
+      <div class="s1-badge"><div class="s1-badge-icon ic3">🔐</div><div><div class="s1-badge-title">Dream Vault</div><div class="s1-badge-desc">Locked until your goal date</div></div></div>
+      <div class="s1-badge"><div class="s1-badge-icon ic4">👨‍👩‍👧</div><div><div class="s1-badge-title">Family Wallet</div><div class="s1-badge-desc">Kids card with daily limits</div></div></div>
+      <div style="margin-top:8px;display:flex;gap:10px;justify-content:flex-end;">
+        <div style="display:flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid rgba(201,169,110,0.18);border-radius:10px;"><span style="font-size:12px;">🍎</span><span style="font-size:10px;color:rgba(250,247,242,0.55);letter-spacing:1px;font-weight:300;">App Store</span></div>
+        <div style="display:flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid rgba(201,169,110,0.18);border-radius:10px;"><span style="font-size:12px;">▶</span><span style="font-size:10px;color:rgba(250,247,242,0.55);letter-spacing:1px;font-weight:300;">Google Play</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 2 — INTRODUCTION
+══════════════════════════════════════ -->
+<div class="slide" id="slide2">
+  <div class="slide-bg">
+    <div class="glow" style="width:800px;height:400px;top:0;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(201,169,110,0.06) 0%,transparent 70%);"></div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:40px;">
+    <div class="s2-header">
+      <div class="page-tag">02 / 05 · Features Overview</div>
+      <div class="page-title">4 Ways <em>Freedom</em> Works For You</div>
+    </div>
+    <div class="s2-grid">
+      <div class="s2-card">
+        <div class="s2-card-num">01</div>
+        <div class="s2-card-icon">🏦</div>
+        <div class="s2-card-title">Self Bank</div>
+        <div class="s2-card-desc">Put money in the app, set your own interest rate and time period. The profit goes to YOU — not to any bank.</div>
+        <div class="s2-card-tag">Earn Interest</div>
+      </div>
+      <div class="s2-card">
+        <div class="s2-card-num">02</div>
+        <div class="s2-card-icon">📅</div>
+        <div class="s2-card-title">Smart Budget</div>
+        <div class="s2-card-desc">Set a monthly budget. The app divides it into daily allowances and auto-transfers every morning. Never overspend again.</div>
+        <div class="s2-card-tag">Daily Control</div>
+      </div>
+      <div class="s2-card">
+        <div class="s2-card-num">03</div>
+        <div class="s2-card-icon">🔐</div>
+        <div class="s2-card-title">Dream Vault</div>
+        <div class="s2-card-desc">Open a special account for a specific goal — home, car, wedding. Deposit anytime but can't withdraw until your set date.</div>
+        <div class="s2-card-tag">Goal Saving</div>
+      </div>
+      <div class="s2-card">
+        <div class="s2-card-num">04</div>
+        <div class="s2-card-icon">👨‍👩‍👧</div>
+        <div class="s2-card-title">Family Wallet</div>
+        <div class="s2-card-desc">Link your child's card. Set daily spending limit. App auto-transfers their allowance every day. Full parental control.</div>
+        <div class="s2-card-tag">Family Control</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 3 — FEATURES 1, 2, 3
+══════════════════════════════════════ -->
+<div class="slide" id="slide3">
+  <div class="slide-bg">
+    <div class="glow" style="width:600px;height:600px;top:50%;left:20%;transform:translate(-50%,-50%);"></div>
+    <div class="glow" style="width:500px;height:500px;top:50%;right:0;transform:translateY(-50%);background:radial-gradient(circle,rgba(168,184,160,0.06) 0%,transparent 70%);"></div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:30px 40px;">
+    <div style="margin-bottom:36px;text-align:center;">
+      <div class="page-tag">03 / 05 · App Screens</div>
+      <div class="page-title">Features <em>01 · 02 · 03</em></div>
+    </div>
+    <div class="s3-phones">
+
+      <!-- iPhone 1: Self Bank -->
+      <div class="s3-phone-wrap">
+        <div class="iphone iphone-sm" style="animation:floatPhone 5s ease-in-out 0s infinite;">
+          <div class="iphone-body">
+            <div class="iphone-screen">
+              <div class="app-selfbank">
+                <div class="app-sb-header">
+                  <div style="font-size:7px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;font-family:'Jost',sans-serif;">← Self Bank</div>
+                  <div class="app-sb-label">Your Balance</div>
+                  <div class="app-sb-amount">AED 12,400</div>
+                  <div class="app-sb-rate"><span>📈 Earning 8% interest</span></div>
+                </div>
+                <div class="app-sb-body">
+                  <div class="app-sb-card">
+                    <div class="app-sb-card-label" style="display:flex;justify-content:space-between;"><span>Interest Rate</span><span style="color:#C9A96E;font-weight:500;">8%</span></div>
+                    <div class="slider-mini"><div class="slider-mini-fill" style="width:40%;"></div><div class="slider-mini-thumb" style="left:calc(40% - 7px);"></div></div>
+                  </div>
+                  <div class="app-sb-card">
+                    <div class="app-sb-card-label">Lock Period</div>
+                    <div class="app-periods">
+                      <div class="app-period">1M</div>
+                      <div class="app-period">3M</div>
+                      <div class="app-period on">6M</div>
+                      <div class="app-period">1Y</div>
+                    </div>
+                  </div>
+                  <div class="app-sb-card" style="background:linear-gradient(135deg,rgba(201,169,110,0.1),rgba(201,169,110,0.03));">
+                    <div class="app-sb-card-label">You'll earn</div>
+                    <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:#C9A96E;">+ AED 240</div>
+                    <div style="font-size:7px;color:#9A8878;font-family:'Jost',sans-serif;margin-top:2px;">after 6 months</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="iphone-di"></div>
+            <div class="iphone-reflect"></div>
+            <div style="position:absolute;left:-2px;top:90px;width:3px;height:28px;background:linear-gradient(to right,#1A1510,#2A2520);border-radius:2px 0 0 2px;"></div>
+            <div style="position:absolute;left:-2px;top:132px;width:3px;height:44px;background:linear-gradient(to right,#1A1510,#2A2520);border-radius:2px 0 0 2px;"></div>
+            <div style="position:absolute;right:-2px;top:140px;width:3px;height:64px;background:linear-gradient(to left,#1A1510,#2A2520);border-radius:0 2px 2px 0;"></div>
+          </div>
+          <div style="position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:160px;height:30px;background:radial-gradient(ellipse,rgba(201,169,110,0.2) 0%,transparent 70%);filter:blur(10px);"></div>
+        </div>
+        <div class="s3-phone-label">
+          <div class="s3-phone-name">🏦 Self Bank</div>
+          <div class="s3-phone-sub">Set your own interest · Earn for yourself</div>
+        </div>
+      </div>
+
+      <!-- iPhone 2: Daily Budget -->
+      <div class="s3-phone-wrap">
+        <div class="iphone iphone-sm" style="animation:floatPhone 5s ease-in-out 0.7s infinite;">
+          <div class="iphone-body">
+            <div class="iphone-screen">
+              <div class="app-budget">
+                <div class="app-db-header">
+                  <div style="font-size:7px;letter-spacing:2px;text-transform:uppercase;color:#9A8878;margin-bottom:6px;font-family:'Jost',sans-serif;">← Daily Budget</div>
+                  <div class="app-db-title">Smart Budget</div>
+                </div>
+                <div class="app-db-card">
+                  <div class="app-db-day">Today · Day 14</div>
+                  <div class="app-db-amount">AED 85</div>
+                  <div class="app-db-of">remaining of AED 120</div>
+                  <div class="progress-mini"><div class="progress-mini-fill" style="width:30%;"></div></div>
+                </div>
+                <div style="padding:0 16px 10px;display:flex;gap:8px;">
+                  <div style="flex:1;background:white;border-radius:10px;padding:10px;border:1px solid #F0EAE0;">
+                    <div style="font-size:7px;letter-spacing:1px;text-transform:uppercase;color:#9A8878;font-family:'Jost',sans-serif;margin-bottom:4px;">Spent</div>
+                    <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#3D2E20;">AED 35</div>
+                  </div>
+                  <div style="flex:1;background:white;border-radius:10px;padding:10px;border:1px solid #F0EAE0;">
+                    <div style="font-size:7px;letter-spacing:1px;text-transform:uppercase;color:#9A8878;font-family:'Jost',sans-serif;margin-bottom:4px;">Saved</div>
+                    <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#A8B8A0;">AED 190</div>
+                  </div>
+                </div>
+                <div class="app-db-grid">
+                  <div class="cal-mini h">M</div><div class="cal-mini h">T</div><div class="cal-mini h">W</div><div class="cal-mini h">T</div><div class="cal-mini h">F</div><div class="cal-mini h">S</div><div class="cal-mini h">S</div>
+                  <div class="cal-mini s">1</div><div class="cal-mini s">2</div><div class="cal-mini s">3</div><div class="cal-mini s">4</div><div class="cal-mini o">5</div><div class="cal-mini s">6</div><div class="cal-mini s">7</div>
+                  <div class="cal-mini s">8</div><div class="cal-mini s">9</div><div class="cal-mini s">10</div><div class="cal-mini s">11</div><div class="cal-mini s">12</div><div class="cal-mini s">13</div><div class="cal-mini t">14</div>
+                  <div class="cal-mini f">15</div><div class="cal-mini f">16</div><div class="cal-mini f">17</div><div class="cal-mini f">18</div><div class="cal-mini f">19</div><div class="cal-mini f">20</div><div class="cal-mini f">21</div>
+                </div>
+              </div>
+            </div>
+            <div class="iphone-di"></div>
+            <div class="iphone-reflect"></div>
+            <div style="position:absolute;left:-2px;top:90px;width:3px;height:28px;background:linear-gradient(to right,#1A1510,#2A2520);border-radius:2px 0 0 2px;"></div>
+            <div style="position:absolute;left:-2px;top:132px;width:3px;height:44px;background:linear-gradient(to right,#1A1510,#2A2520);border-radius:2px 0 0 2px;"></div>
+            <div style="position:absolute;right:-2px;top:140px;width:3px;height:64px;background:linear-gradient(to left,#1A1510,#2A2520);border-radius:0 2px 2px 0;"></div>
+          </div>
+          <div style="position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:160px;height:30px;background:radial-gradient(ellipse,rgba(168,184,160,0.2) 0%,transparent 70%);filter:blur(10px);"></div>
+        </div>
+        <div class="s3-phone-label">
+          <div class="s3-phone-name">📅 Smart Budget</div>
+          <div class="s3-phone-sub">Daily auto-transfer · Never overspend</div>
+        </div>
+      </div>
+
+      <!-- iPhone 3: Dream Vault -->
+      <div class="s3-phone-wrap">
+        <div class="iphone iphone-sm" style="animation:floatPhone 5s ease-in-out 1.4s infinite;">
+          <div class="iphone-body">
+            <div class="iphone-screen">
+              <div class="app-vault">
+                <div class="app-v-header">
+                  <div style="font-size:7px;letter-spacing:2px;text-transform:uppercase;color:#9A8878;margin-bottom:4px;font-family:'Jost',sans-serif;">← Dream Vault</div>
+                  <div class="app-v-title">Your Goals</div>
+                </div>
+                <div class="app-v-list">
+                  <div class="app-v-item">
+                    <div class="app-v-top"><div class="app-v-emoji">🏠</div><div><div class="app-v-name">Dream Home</div><div class="app-v-date">Unlocks: Dec 2026 🔒</div></div></div>
+                    <div class="app-v-bar"><div class="app-v-fill" style="width:62%;background:linear-gradient(to right,#C9A96E,#8B6A30);"></div></div>
+                    <div class="app-v-amounts"><div class="app-v-cur">AED 62,000</div><div class="app-v-tar">of 100,000</div></div>
+                  </div>
+                  <div class="app-v-item">
+                    <div class="app-v-top"><div class="app-v-emoji">🚗</div><div><div class="app-v-name">New Car</div><div class="app-v-date">Unlocks: Jun 2025 🔒</div></div></div>
+                    <div class="app-v-bar"><div class="app-v-fill" style="width:85%;background:linear-gradient(to right,#A8B8A0,#5A8050);"></div></div>
+                    <div class="app-v-amounts"><div class="app-v-cur">AED 42,500</div><div class="app-v-tar">of 50,000</div></div>
+                  </div>
+                  <div class="app-v-item">
+                    <div class="app-v-top"><div class="app-v-emoji">💍</div><div><div class="app-v-name">Wedding</div><div class="app-v-date">Unlocks: Mar 2026 🔒</div></div></div>
+                    <div class="app-v-bar"><div class="app-v-fill" style="width:35%;background:linear-gradient(to right,#D4A8A0,#B07870);"></div></div>
+                    <div class="app-v-amounts"><div class="app-v-cur">AED 17,500</div><div class="app-v-tar">of 50,000</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="iphone-di"></div>
+            <div class="iphone-reflect"></div>
+            <div style="position:absolute;left:-2px;top:90px;width:3px;height:28px;background:linear-gradient(to right,#1A1510,#2A2520);border-radius:2px 0 0 2px;"></div>
+            <div style="position:absolute;left:-2px;top:132px;width:3px;height:44px;background:linear-gradient(to right,#1A1510,#2A2520);border-radius:2px 0 0 2px;"></div>
+            <div style="position:absolute;right:-2px;top:140px;width:3px;height:64px;background:linear-gradient(to left,#1A1510,#2A2520);border-radius:0 2px 2px 0;"></div>
+          </div>
+          <div style="position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:160px;height:30px;background:radial-gradient(ellipse,rgba(212,168,160,0.2) 0%,transparent 70%);filter:blur(10px);"></div>
+        </div>
+        <div class="s3-phone-label">
+          <div class="s3-phone-name">🔐 Dream Vault</div>
+          <div class="s3-phone-sub">Goal-locked savings · Unlock when ready</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 4 — FEATURE 4 + MARKET
+══════════════════════════════════════ -->
+<div class="slide" id="slide4">
+  <div class="slide-bg">
+    <div class="glow" style="width:700px;height:700px;top:50%;right:-100px;transform:translateY(-50%);background:radial-gradient(circle,rgba(168,184,160,0.08) 0%,transparent 70%);"></div>
+    <div class="glow" style="width:500px;height:500px;top:50%;left:-50px;transform:translateY(-50%);"></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:40px;gap:80px;">
+
+    <!-- Left: iPhone Family -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:24px;animation:fadeUp 0.8s ease 0.2s both;">
+      <div class="iphone iphone-md" style="animation:floatPhone 5s ease-in-out infinite;">
+        <div class="iphone-body">
+          <div class="iphone-screen">
+            <div class="app-family">
+              <div class="app-f-header">
+                <div style="font-size:7px;letter-spacing:2px;text-transform:uppercase;color:#9A8878;margin-bottom:4px;font-family:'Jost',sans-serif;">← Family Wallet</div>
+                <div class="app-f-title">Family Control</div>
+              </div>
+              <div class="app-f-members">
+                <div class="app-f-member sel"><div class="app-f-avatar" style="background:linear-gradient(135deg,#D4A8A0,#B07870);">S</div><div class="app-f-name">Sara</div><div class="app-f-role">Daughter</div></div>
+                <div class="app-f-member"><div class="app-f-avatar" style="background:linear-gradient(135deg,#A8B8A0,#5A8050);">A</div><div class="app-f-name">Ahmed</div><div class="app-f-role">Son</div></div>
+                <div class="app-f-member" style="border:1.5px dashed #D4C4B0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;"><span style="font-size:16px;color:#D4C4B0;">+</span><span style="font-size:7px;color:#9A8878;font-family:'Jost',sans-serif;">Add</span></div>
+              </div>
+              <div class="app-f-card">
+                <div class="app-f-row"><div class="app-f-rl">Daily Allowance</div><div class="app-f-rv">AED 50/day</div></div>
+                <div class="app-f-row"><div class="app-f-rl">Monthly Budget</div><div class="app-f-rv">AED 1,500</div></div>
+                <div class="app-f-row"><div class="app-f-rl">Transfer Time</div><div class="app-f-rv">8:00 AM</div></div>
+                <div class="app-f-row"><div class="app-f-rl">Blocked</div><div class="app-f-rv">Gaming, 18+</div></div>
+                <div class="app-f-row"><div class="app-f-rl">Spent Today</div><div class="app-f-rv" style="color:#D4A8A0;">AED 32</div></div>
+              </div>
+              <div class="app-f-today">
+                <div class="app-f-today-icon">💳</div>
+                <div><div class="app-f-today-label">Auto-transferred today</div><div class="app-f-today-amount">AED 50</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="iphone-di"></div>
+          <div class="iphone-reflect"></div>
+          <div style="position:absolute;left:-2px;top:110px;width:3px;height:32px;background:linear-gradient(to right,#1A1510,#2A2520);border-radius:2px 0 0 2px;"></div>
+          <div style="position:absolute;left:-2px;top:156px;width:3px;height:52px;background:linear-gradient(to right,#1A1510,#2A2520);border-radius:2px 0 0 2px;"></div>
+          <div style="position:absolute;right:-2px;top:170px;width:3px;height:72px;background:linear-gradient(to left,#1A1510,#2A2520);border-radius:0 2px 2px 0;"></div>
+        </div>
+        <div style="position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);width:200px;height:40px;background:radial-gradient(ellipse,rgba(168,184,160,0.2) 0%,transparent 70%);filter:blur(12px);"></div>
+      </div>
+      <div class="s3-phone-label">
+        <div class="s3-phone-name">👨‍👩‍👧 Family Wallet</div>
+        <div class="s3-phone-sub">Kids card · Auto daily allowance · Full control</div>
+      </div>
+    </div>
+
+    <!-- Right: Market stats -->
+    <div style="max-width:480px;animation:fadeLeft 0.8s ease 0.4s both;">
+      <div class="page-tag" style="text-align:left;">04 / 05 · Family Feature + Market</div>
+      <div class="page-title" style="text-align:left;font-size:clamp(36px,3.5vw,52px);margin-bottom:24px;">The Feature That <em>Changes</em> Everything</div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:16px;background:rgba(250,247,242,0.03);border:1px solid var(--border);border-radius:16px;">
+          <span style="font-size:20px;">🌍</span>
+          <div><div style="font-size:13px;font-weight:500;color:rgba(250,247,242,0.9);margin-bottom:4px;">2.2 Billion Children Globally</div><div style="font-size:11px;font-weight:300;color:var(--muted);">Massive untapped market for family finance tools</div></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:16px;background:rgba(250,247,242,0.03);border:1px solid var(--border);border-radius:16px;">
+          <span style="font-size:20px;">💰</span>
+          <div><div style="font-size:13px;font-weight:500;color:rgba(250,247,242,0.9);margin-bottom:4px;">$120B Family Banking Market</div><div style="font-size:11px;font-weight:300;color:var(--muted);">Growing 18% annually — parents want control tools</div></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:16px;background:rgba(250,247,242,0.03);border:1px solid var(--border);border-radius:16px;">
+          <span style="font-size:20px;">🇦🇪</span>
+          <div><div style="font-size:13px;font-weight:500;color:rgba(250,247,242,0.9);margin-bottom:4px;">UAE — Perfect Launch Market</div><div style="font-size:11px;font-weight:300;color:var(--muted);">High smartphone penetration + family-oriented culture</div></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div style="padding:18px;background:rgba(250,247,242,0.03);border:1px solid var(--border);border-radius:14px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--gold);line-height:1;">$4.99</div>
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;">Starting price/mo</div>
+        </div>
+        <div style="padding:18px;background:rgba(250,247,242,0.03);border:1px solid var(--border);border-radius:14px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--gold);line-height:1;">149</div>
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;">Users to break even</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SLIDE 5 — VISION & OPPORTUNITY
+══════════════════════════════════════ -->
+<div class="slide" id="slide5">
+  <div class="slide-bg">
+    <div class="glow" style="width:900px;height:900px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,169,110,0.07) 0%,transparent 60%);"></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center;width:100%;padding:60px 80px;gap:80px;">
+
+    <!-- Left -->
+    <div style="flex:1;max-width:520px;">
+      <div class="s5-tag">05 / 05 · Vision & Opportunity</div>
+      <div class="s5-title">The Future of <em>Personal</em> Finance is Here</div>
+      <div class="s5-desc">FREEDOM is not just an app — it's a movement. We give people what banks never did: full control, full profit, full freedom over their own money.</div>
+      <div class="s5-stats">
+        <div class="s5-stat"><div class="s5-stat-num">15M</div><div class="s5-stat-label">Target Users by Year 6</div></div>
+        <div class="s5-stat"><div class="s5-stat-num">$186M</div><div class="s5-stat-label">Annual Profit Potential</div></div>
+        <div class="s5-stat"><div class="s5-stat-num">$2.4B</div><div class="s5-stat-label">Company Valuation</div></div>
+        <div class="s5-stat"><div class="s5-stat-num">6</div><div class="s5-stat-label">Years to Full Scale</div></div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div style="flex:1;max-width:520px;animation:fadeLeft 0.8s ease 0.5s both;">
+      <div class="s5-vision-cards">
+        <div class="s5-vc"><div class="s5-vc-icon">🏆</div><div><div class="s5-vc-title">No Competition — Unique Combo</div><div class="s5-vc-desc">No app in the world combines Self Bank + Smart Budget + Dream Vault + Family Wallet in one place. FREEDOM owns this category.</div></div></div>
+        <div class="s5-vc"><div class="s5-vc-icon">🤖</div><div><div class="s5-vc-title">AI-Powered Financial Coach</div><div class="s5-vc-desc">Future version: AI analyzes spending patterns and gives personal financial advice — like having a CFO in your pocket.</div></div></div>
+        <div class="s5-vc"><div class="s5-vc-icon">🌍</div><div><div class="s5-vc-title">Global from Day One</div><div class="s5-vc-desc">Launch UAE → MENA → Europe → Global. The problem of poor money management is universal — so is FREEDOM's solution.</div></div></div>
+        <div class="s5-vc"><div class="s5-vc-icon">💎</div><div><div class="s5-vc-title">Revenue Without Selling Data</div><div class="s5-vc-desc">Pure subscription model. No ads. No data selling. Users pay because FREEDOM saves them more money than it costs.</div></div></div>
+      </div>
+      <div style="margin-top:24px;padding:20px;background:rgba(201,169,110,0.06);border:1px solid rgba(201,169,110,0.2);border-radius:18px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--cream);margin-bottom:6px;font-style:italic;">"Be your own bank. Keep your own profit. Live with Freedom."</div>
+        <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,169,110,0.5);">FREEDOM · 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<div class="nav-bar">
+  <div class="nav-arrow" onclick="prevSlide()">←</div>
+  <div class="nav-dot active" onclick="goSlide(0)"></div>
+  <div class="nav-dot" onclick="goSlide(1)"></div>
+  <div class="nav-dot" onclick="goSlide(2)"></div>
+  <div class="nav-dot" onclick="goSlide(3)"></div>
+  <div class="nav-dot" onclick="goSlide(4)"></div>
+  <div class="nav-counter" id="counter">1 / 5</div>
+  <div class="nav-arrow" onclick="nextSlide()">→</div>
+</div>
+
+<style>
+@keyframes floatPhone {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+}
+</style>
+
+<script>
+let cur = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.nav-dot');
+const counter = document.getElementById('counter');
+
+function goSlide(n) {
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = Math.max(0, Math.min(n, slides.length - 1));
+  slides[cur].style.display = 'flex';
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+  counter.textContent = (cur + 1) + ' / ' + slides.length;
+}
+function nextSlide() { goSlide(cur + 1); }
+function prevSlide() { goSlide(cur - 1); }
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+  if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+});
+
+// Touch swipe
+let tx = 0;
+document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+document.addEventListener('touchend', e => {
+  const diff = tx - e.changedTouches[0].clientX;
+  if(Math.abs(diff) > 50) diff > 0 ? nextSlide() : prevSlide();
+});
+</script>
+</body>
+</html>
